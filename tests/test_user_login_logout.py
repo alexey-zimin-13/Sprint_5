@@ -1,15 +1,14 @@
-import pytest
-from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from..locators import *
+from..urls import Urls
 
 class TestUserLogin:
 
     def test_login(self, driver):
         wait = WebDriverWait(driver, 10)
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(Urls.BASE_URL)
         button_login = wait.until(EC.visibility_of_element_located((By.XPATH, BUTTON_LOGIN)))
         button_login.click()
 
@@ -34,7 +33,7 @@ class TestUserLogout:
 
     def test_logout(self, driver):
         wait = WebDriverWait(driver, 10)
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(Urls.BASE_URL)
         button_login = wait.until(EC.visibility_of_element_located((By.XPATH, BUTTON_LOGIN)))
         button_login.click()
 

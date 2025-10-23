@@ -1,15 +1,13 @@
-import pytest
-from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.select import Select
 from..locators import *
+from..urls import Urls
 
 class TestUnauthorizedAdCreation:
     def test_create_ad_unauthorized(self, driver):
         wait = WebDriverWait(driver, 10)
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(Urls.BASE_URL)
         
         button_post = wait.until(EC.element_to_be_clickable((By.XPATH, BUTTON_POST_AD)))
         button_post.click()
@@ -20,7 +18,7 @@ class TestUnauthorizedAdCreation:
 class TestAuthorizedAdCreation:
     def test_create_ad_authorized(self, driver):
         wait = WebDriverWait(driver, 10)
-        driver.get("https://qa-desk.stand.praktikum-services.ru/")
+        driver.get(Urls.BASE_URL)
         
         button_login = wait.until(EC.visibility_of_element_located((By.XPATH, BUTTON_LOGIN)))
         button_login.click()
